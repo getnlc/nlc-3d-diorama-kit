@@ -25,6 +25,7 @@ import {
   checkSeamFrameDiffs,
 } from "./stitch-scenes-kit.mjs";
 import { generateKitCatalog } from "./generate-kit-catalog.mjs";
+import { initAssetsFolder } from "./init-assets.mjs";
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "kit3d-upgrades-test-"));
 
@@ -229,6 +230,33 @@ try {
     assert.equal(rereadAssets.assets.counts.totalModels3d, 1);
     assert.equal(rereadAssets.assets.counts.environments3d, 1);
     assert.equal(rereadAssets.assets.counts.cameraMoves, 1);
+  });
+
+  // 7. initAssetsFolder scaffolding + strict non-destructive idempotency
+  run("initAssetsFolder scaffolds expected folders/files and never overwrites existing user files", () => {
+    const assetsRoot = path.join(tmpDir, "my-brand-assets");
+    const first = initAssetsFolder(assetsRoot);
+    assert.equal(first.ok, true);
+    assert.ok(fs.existsSync(path.join(assetsRoot, "characters", "CATALOG.md")));
+    assert.ok(fs.existsSync(path.join(assetsRoot, "props")));
+    assert.ok(fs.existsSync(path.join(assetsRoot, "renders")));
+    assert.ok(fs.existsSync(path.join(assetsRoot, "work")));
+    assert.ok(fs.existsSync(path.join(assetsRoot, "brand-theme.json")));
+    assert.deepEqual(first.createdFiles.sort(), ["brand-theme.json", "characters/CATALOG.md"]);
+    assert.deepEqual(first.skippedFiles, []);
+
+    // Mutate user-owned files to prove second run is strictly non-destructive
+    const customTheme = JSON.stringify({ owner: "My Custom Studio", custom: true }, null, 2);
+    const customCatalog = "# My Custom Catalog\n";
+    fs.writeFileSync(path.join(assetsRoot, "brand-theme.json"), customTheme, "utf8");
+    fs.writeFileSync(path.join(assetsRoot, "characters", "CATALOG.md"), customCatalog, "utf8");
+
+    const second = initAssetsFolder(assetsRoot);
+    assert.equal(second.ok, true);
+    assert.deepEqual(second.createdFiles, []);
+    assert.deepEqual(second.skippedFiles.sort(), ["brand-theme.json", "characters/CATALOG.md"]);
+    assert.equal(fs.readFileSync(path.join(assetsRoot, "brand-theme.json"), "utf8"), customTheme);
+    assert.equal(fs.readFileSync(path.join(assetsRoot, "characters", "CATALOG.md"), "utf8"), customCatalog);
   });
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });

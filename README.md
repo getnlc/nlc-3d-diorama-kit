@@ -1,4 +1,4 @@
-# 3D Diorama Rendering Kit (`nlc-3d-diorama-kit` v6.4.0)
+# 3D Diorama Rendering Kit (`nlc-3d-diorama-kit` v6.4.1)
 
 100% brand-neutral native `raea` + Three.js (`@react-three/fiber`) 3D Pop-Up Stage rendering engine, procedural music & studio audio pipeline, hardware-capped parallel render queue, seamless camera-handoff stitcher, and mechanical QA toolkit.
 
@@ -20,17 +20,32 @@ This repository holds **only the runnable starter kit and rendering engine**. Fi
 Clone the exact release tag onto your rendering machine and install Three.js / R3F dependencies:
 
 ```bash
-git clone --branch v6.4.0 --depth 1 https://github.com/getnlc/nlc-3d-diorama-kit.git kit-3d
+git clone --branch v6.4.1 --depth 1 https://github.com/getnlc/nlc-3d-diorama-kit.git kit-3d
 cd kit-3d
 npm install
 ```
+
+### Scaffold Your Local Asset Folder (1 Command, Non-Destructive)
+
+Create an organized brand-owned asset workspace anywhere on your rendering machine (safe to re-run — never overwrites existing files):
+
+```bash
+npm run init-assets -- /path/to/my-brand-assets
+```
+
+This creates:
+- `characters/` (with starter `CATALOG.md` template)
+- `props/`
+- `renders/`
+- `work/`
+- `brand-theme.json` (copied from `brand-theme.example.json` if not already present)
 
 ### Update an Existing Clone
 
 ```bash
 cd kit-3d
 git fetch --tags
-git checkout v6.4.0
+git checkout v6.4.1
 npm install
 ```
 
@@ -43,7 +58,8 @@ npm install
 | `stage3d-lib.tsx` | Pure reusable 3D Pop-Up Stage library (**never** calls `registerRoot()`): `StageThree`, `evalShotCamera`, `handoffShotFrom`, `validateCameraSeamHandoff`, `setupStageLighting`, `mountOnFloor`, `mountOnWall`, `CutoutRig` (auto native pixel aspect lock), `CaptionOverlay` (`bottom: 420px`), `buildCaptionsFromTimings`, procedural textures, diorama builders, and live mechanical/directing diagnostics. |
 | `stage3d-raea.tsx` | Standalone brand-neutral native `raea` demo composition (`registerRoot()`). |
 | `assets-raster.tsx` | Native `raea` `1024×1024` transparent PNG texture rasterizer (`raea render assets-raster.tsx --alpha -o media/tex/`). |
-| `brand-theme.example.json` | Brand-neutral theme schema (`palette`, `typography`, `lighting`, `moodPalettes`, `cast`, `voice`, `music`, `cta`). Copy and customize in your own Setup Pack. |
+| `brand-theme.example.json` | Brand-neutral theme schema (`palette`, `typography`, `lighting`, `moodPalettes`, `cast`, `voice`, `music`, `cta`). Copy and customize in your own Setup Pack (or auto-scaffold via `npm run init-assets`). |
+| `init-assets.mjs` | Non-destructive 1-command Local Asset Folder scaffolder (`npm run init-assets -- <target-dir>`): creates `characters/` (with starter `CATALOG.md`), `props/`, `renders/`, `work/`, and copies `brand-theme.example.json` -> `brand-theme.json` without overwriting existing files. |
 | `narrate-verify-kit.mjs` | ElevenLabs TTS generator with API-verified model selection, word timestamps, objective F0 Hz pitch-fidelity verification, and a **hard Paid-TTS Circuit Breaker** (blocks Stage 3 scratch/draft renders, blocks duplicate script re-renders, and caps paid renders per folder unless `--owner-approved-rerender` is explicitly passed). |
 | `compose-music-kit.mjs` | 4/4 bar-locked procedural music engine (`acoustic-strings`, `modern-tech`, `hybrid-drive`). |
 | `mix-studio-kit.mjs` | Zero-pump Mid-Side studio audio mixer with two-pass linear `loudnorm`, `15 ms` SOF/EOF micro-fades, `48000 Hz` scratch WAV output, and `-1.8 dBTP` pre-AAC headroom ceiling. |
@@ -72,8 +88,9 @@ npm run smoke-test
 
 ---
 
-## Release Highlights (`v6.4.0`)
+## Release Highlights (`v6.4.1`)
 
+- **1-Command Local Asset Folder Scaffolder (`init-assets.mjs` / `npm run init-assets -- <target-dir>`):** Non-destructively initializes `characters/` (with starter `CATALOG.md`), `props/`, `renders/`, `work/`, and `brand-theme.json` on any user's machine without ever overwriting existing user files.
 - **Paid-TTS Circuit Breaker (`narrate-verify-kit.mjs`):** Blocks scratch/draft Stage 3 paid TTS calls, prevents duplicate paid renders of an identical script hash via `.elevenlabs-paid-ledger.json`, and caps paid renders per output folder at `2` unless `--owner-approved-rerender` is explicitly supplied.
 - **Automatic Cutout Aspect-Ratio Lock (`stage3d-lib.tsx` + `render-queue-kit.mjs`):** `CutoutRig` auto-locks to native texture pixel aspect ratio (`±2%` verified by `checkCharacterAspectIntegrity`).
 - **Full-Body Subtitle Clearance (`checkCaptionBandOverlap`):** Protects full character bodies above the reserved `bottom: 420px` caption band on wide/medium/establishing shots while honoring `framing: "close-up"` / `allowBottomCrop: true`.

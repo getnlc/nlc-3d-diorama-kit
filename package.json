@@ -1,12 +1,13 @@
 {
   "name": "nlc-3d-diorama-kit",
-  "version": "6.4.0",
+  "version": "6.4.1",
   "private": true,
-  "description": "Brand-neutral native raea + React Three Fiber 3D Pop-Up Stage Diorama rendering engine, audio pipeline, and mechanical QA toolkit.",
+  "description": "Brand-neutral native raea + Three.js 3D Pop-Up Stage Diorama rendering engine, audio pipeline, local asset scaffolder, and mechanical QA toolkit.",
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
+    "init-assets": "node init-assets.mjs",
     "catalog": "node generate-kit-catalog.mjs",
     "test:upgrades": "node test-video-stack-upgrades.mjs",
     "smoke-test": "node smoke-test-kit.mjs"
