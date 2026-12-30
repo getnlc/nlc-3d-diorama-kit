@@ -1,0 +1,30 @@
+# Dependencies & bundler lock
+node_modules/
+package-lock.json
+raea.lock
+
+# Generated textures, working scenes, previews & renders
+media/tex/
+work/
+out/
+preview/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Paid-TTS circuit-breaker runtime ledger & local secrets
+.elevenlabs-paid-ledger.json
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

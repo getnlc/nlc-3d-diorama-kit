@@ -1,0 +1,137 @@
+{
+  "owner": "Example Brand (replace with your own brand from your Video Setup Pack)",
+  "styleSkin": "clay-3d",
+  "styleSkinChoices": ["paper-craft", "clay-3d", "glass-ui", "wooden-block"],
+  "palette": {
+    "background": "#eef2f9",
+    "floor": "#dfe5f0",
+    "surface": "#f7f9fc",
+    "surfaceAlt": "#d5deec",
+    "ink": "#141d33",
+    "edge": "#b7c3d8",
+    "accentProblem": "#e85d24",
+    "accentResolved": "#2563eb",
+    "highlight": "#f5b82e",
+    "skyTop": "#9fbce8",
+    "skyBottom": "#e5ecf7",
+    "woodTop": "#d4b082",
+    "woodSide": "#b88f5d",
+    "woodDark": "#85623d"
+  },
+  "typography": {
+    "fontFamily": "system-ui, -apple-system, 'Segoe UI', sans-serif",
+    "fontFiles": [],
+    "captionBg": "rgba(20, 29, 51, 0.90)",
+    "captionText": "#ffffff",
+    "captionBorder": "rgba(255, 255, 255, 0.22)",
+    "captionAccentProblem": "rgba(214, 72, 22, 0.95)",
+    "captionAccentResolved": "rgba(37, 99, 235, 0.94)"
+  },
+  "lighting": {
+    "preset": "daylight-clean",
+    "exposure": 1.34,
+    "ambientIntensity": 0.34,
+    "sunIntensity": 2.25,
+    "sunColor": "#fff0ce",
+    "rimIntensity": 0.42,
+    "sunPosition": [-4.2, 8.4, 5.6]
+  },
+  "moodPalettes": {
+    "daylight": {
+      "name": "Daylight Clean",
+      "description": "Crisp neutral studio daylight for explainers, walkthroughs, and payoff scenes.",
+      "isNight": false,
+      "skyTop": "#9fbce8",
+      "skyBottom": "#e5ecf7",
+      "floor": "#dfe5f0",
+      "surface": "#f7f9fc",
+      "surfaceAlt": "#d5deec",
+      "lighting": {
+        "exposure": 1.34,
+        "ambientIntensity": 0.34,
+        "sunIntensity": 2.25,
+        "sunColor": "#fff0ce",
+        "rimColor": "#9fbce8",
+        "rimIntensity": 0.42
+      }
+    },
+    "dusk": {
+      "name": "Dusk Transition",
+      "description": "Warm amber horizon with cool indigo upper sky for handover and transition scenes.",
+      "isNight": true,
+      "skyTop": "#2c3a6b",
+      "skyBottom": "#d9b46a",
+      "floor": "#2b3248",
+      "surface": "#efe7d6",
+      "surfaceAlt": "#3a425c",
+      "lighting": {
+        "exposure": 1.10,
+        "ambientIntensity": 0.34,
+        "sunIntensity": 1.50,
+        "sunColor": "#ffdca8",
+        "rimColor": "#7f92d6",
+        "rimIntensity": 0.55
+      }
+    },
+    "night-studio": {
+      "name": "Night Studio",
+      "description": "Deep slate backdrop with warm focal lighting for high-contrast problem or late-night scenes.",
+      "isNight": true,
+      "skyTop": "#141a2b",
+      "skyBottom": "#2c3652",
+      "floor": "#232a3d",
+      "surface": "#eae6dc",
+      "surfaceAlt": "#323a52",
+      "lighting": {
+        "exposure": 1.12,
+        "ambientIntensity": 0.32,
+        "sunIntensity": 1.40,
+        "sunColor": "#ffe4b5",
+        "rimColor": "#7d8fd8",
+        "rimIntensity": 0.55
+      }
+    },
+    "warm-craft": {
+      "name": "Warm Craft",
+      "description": "Grounded tactile neutral backdrop for process breakdowns and behind-the-scenes scenes.",
+      "isNight": false,
+      "skyTop": "#c4cee8",
+      "skyBottom": "#efe5ce",
+      "floor": "#e2d0a8",
+      "surface": "#faf6ec",
+      "surfaceAlt": "#d8c394",
+      "lighting": {
+        "exposure": 1.34,
+        "ambientIntensity": 0.34,
+        "sunIntensity": 2.25,
+        "sunColor": "#fff0ce",
+        "rimColor": "#c4cee8",
+        "rimIntensity": 0.42
+      }
+    }
+  },
+  "cast": {
+    "mode": "objects-only",
+    "notes": "Define your own brand cast, mascot, or pure objects/UI here. Never copy another creator's characters."
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "REPLACE_WITH_OWNER_VOICE_ID",
+    "modelId": "auto-verified-from-api",
+    "useNativeDefaults": true,
+    "maxPitchDriftPct": 20
+  },
+  "music": {
+    "style": "acoustic-strings",
+    "styleChoices": ["acoustic-strings", "modern-tech", "hybrid-drive"],
+    "bpm": 124,
+    "bedLevelDb": -18.5,
+    "midLevel": 0.58,
+    "sideLevel": 1.22,
+    "preAacCeilingDb": -1.8
+  },
+  "cta": {
+    "destination": "yourwebsite.com",
+    "tagline": "Learn more at yourwebsite.com"
+  }
+}

@@ -1,0 +1,22 @@
+# 3D Pop-Up Stage Kit — Symptom → Exact Fix Quick Reference
+
+Look up exact export signatures and asset builders in `kit-catalog.json` (regenerate after kit changes via `node generate-kit-catalog.mjs`) before writing scene code.
+
+| Symptom / Failure | Exact Fix |
+|---|---|
+| `raea` refuses `../` import or module not found | Place `scene-XX.tsx` and `world-set.tsx` directly at `work/` root next to `stage3d-lib.tsx`; import strictly from `./stage3d-lib` and use `.js` (never `.mjs`) for `models-3d/` / `environments-3d/`. |
+| Wrong helper signature or missing asset name | Read `kit-catalog.json` (`stage3dLib.functions`, `assets.models3d`, `assets.environments3d`, `assets.cameraMoves`) instead of guessing; for custom skin prop kits that accept a picture resolver pass `{ picture: (n) => staticFile("tex/" + n + ".png") }`. |
+| `zFightingFindings > 0` / flickering floor or wall | Mount floor overlays with `mountOnFloor(obj, baseTopY, 0.018)` (`>= 0.015` + `polygonOffset`); mount wall frames with `mountOnWall(obj, wallZ, dir, 0.025, { isEnvironmentSurface: true })`. |
+| `longShots > 0` or `staticShotPairs > 0` | Keep every `ShotSpec` `<= 5.2s` (or annotate `allowLongHold: true` + `longHoldReason`) and ensure consecutive shots materially change position, look-target, angle, or FOV via `evalShotCamera`. |
+| `hardCutCount > 0` or seam camera jump (`seamFrameDiffs` MAE > 22) | Remove `cut: true`; chain Scene `N+1` from `getShotEndPose(prevShots)` using `handoffShotFrom(prevEndPose, target, t0, t1)` inside one shared `world-set.tsx`. |
+| `stitch-scenes-kit.mjs` blocks `fade` / `cut` seam | Use default `"handoff"` lossless concat for connected scenes; only for a real script-driven time/place jump set `allowNonHandoffSeam: true` + `seamReason` in `scenes.json`. |
+| `maxShadowMapSize > 2048` / 4x slow render | Use `setupStageLighting(scene, mood)` (`1536` default shadow map); never set `shadow.mapSize.set(4096, 4096)`. |
+| `safe-area` warning or character behind subtitles | Render verbatim captions via `buildCaptionsFromTimings` + `<CaptionOverlay>` (`bottom: 420px`, `data-allow-overlap`) and frame characters/props above the lower 420 px band. |
+| `part-snap` jump on cyclic animation | Replace modulo sawtooth `(t % period)` with `StageMath.smoothPulse`. |
+| `sof_chop: true` / `eof_chop: true` or post-AAC `> -1.5 dBTP` | Re-mix with upgraded `kit/mix-studio-kit.mjs` (`--ceiling -1.8 --micro-fade-ms 15`: 80 ms bed intro + 15 ms cubic SOF/EOF micro-fade + 0.2 dB true-peak limiter margin). |
+| Speech-pause music/noise pumping or low `dialogueMusicSnr` (`< 8 dB`) | Re-mix with upgraded two-pass linear `kit/mix-studio-kit.mjs` (never single-pass dynamic `loudnorm`); keep `--bed-db -18.5` (or lower to `-20`) so dialogue sits `>= 8 dB` above bed. |
+| `characterVanish` or `faceOcclusion` / `edgeMargins` failure | Keep characters visible (`>= 36px` from viewport edges), stage desks/props behind or below faces (never hide foreground furniture via `ignoreOcclusionCheck`), and use `evalPropTransition` for prop exits. |
+| `focal-prop-occlusion` failure | Move readable cards/signs/screens/checklists out from behind archway trim, columns, barrier arms, decorative rings, furniture, or characters so camera sightlines are 100% clear; if covering the prop *is* the explicit visual story beat, set `prop.userData.intentionalOcclusionReason = "<>=10 char story reason>"`. |
+| `pose-repetition` failure (multi-scene monotony guard) | Read the active Skin's full `CATALOG.md` pose inventory before casting and assign beat-appropriate poses instead of looping 4–5 favorites across scenes (fit to the beat always wins — never shoehorn unrelated poses); for a deliberate recurring pose motif set `allowIntentionalMotifReason` (`>= 10` chars). |
+| `character-aspect-distortion` failure (squashed/stretched cutout) | Let `CutoutRig` auto-lock to the texture's native `image.width / image.height` (`±2%` tolerance verified by `checkCharacterAspectIntegrity`) and never apply non-uniform `scale.x`/`scale.y` distortion to character rigs; pass `allowNonNativeAspect: true` only for deliberate non-native styling. |
+| `caption-band-overlap` failure (character feet/lower body behind subtitles) | Frame full-body characters cleanly above the `bottom: 420px` caption band on wide/medium/establishing shots (`upperFraction: 0.96`, `minOverlapRatio: 0.06`); for intentional tight chest/face close-ups where legs crop below frame, declare `framing: "close-up"` (or `allowBottomCrop: true`). |

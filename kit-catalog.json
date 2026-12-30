@@ -1,0 +1,863 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T14:43:51.514Z",
+  "generator": "generate-kit-catalog.mjs",
+  "stage3dLib": {
+    "sourceFile": "stage3d-lib.tsx",
+    "lineCount": 916,
+    "exportCount": 130,
+    "functions": [
+      {
+        "name": "hexToSrgbBytes",
+        "kind": "function",
+        "line": 84,
+        "signature": "function hexToSrgbBytes(hex:S):V3"
+      },
+      {
+        "name": "mergeTheme",
+        "kind": "function",
+        "line": 97,
+        "signature": "function mergeTheme(o?:Partial<BrandTheme>,base?:BrandTheme):BrandTheme"
+      },
+      {
+        "name": "buildFontCss",
+        "kind": "function",
+        "line": 101,
+        "signature": "function buildFontCss(t:BrandTheme):S"
+      },
+      {
+        "name": "resolveMoodPalette",
+        "kind": "function",
+        "line": 108,
+        "signature": "function resolveMoodPalette(t:BrandTheme,mn?:S):ResolvedMood"
+      },
+      {
+        "name": "evalCameraSpline",
+        "kind": "function",
+        "line": 114,
+        "signature": "function evalCameraSpline(keys:CamKey[],t:N)"
+      },
+      {
+        "name": "getMaxShadowMapSize",
+        "kind": "function",
+        "line": 125,
+        "signature": "function getMaxShadowMapSize(s:Scn):N"
+      },
+      {
+        "name": "getShotTelemetry",
+        "kind": "function",
+        "line": 129,
+        "signature": "function getShotTelemetry(sh:ShotSpec[],fps=30,o:"
+      },
+      {
+        "name": "handoffShotFrom",
+        "kind": "function",
+        "line": 147,
+        "signature": "function handoffShotFrom(prev:CameraPose|ShotSpec,tgt:"
+      },
+      {
+        "name": "validateCameraSeamHandoff",
+        "kind": "function",
+        "line": 151,
+        "signature": "function validateCameraSeamHandoff(scenes:"
+      },
+      {
+        "name": "evalShotCamera",
+        "kind": "function",
+        "line": 163,
+        "signature": "function evalShotCamera(sh:ShotSpec[],t:N,opts:EvalShotCameraOptions="
+      },
+      {
+        "name": "evalPropTransition",
+        "kind": "function",
+        "line": 178,
+        "signature": "function evalPropTransition(t:N,tEnter:N,tExit?:N,opts:PropTransitionOptions="
+      },
+      {
+        "name": "makeCottonPaperTexture",
+        "kind": "function",
+        "line": 195,
+        "signature": "function makeCottonPaperTexture(hex:S,o:"
+      },
+      {
+        "name": "makePaperGrainTexture",
+        "kind": "function",
+        "line": 203,
+        "signature": "function makePaperGrainTexture(hex:S,o:"
+      },
+      {
+        "name": "makeWoodGrainTexture",
+        "kind": "function",
+        "line": 207,
+        "signature": "function makeWoodGrainTexture(hex:S,o:"
+      },
+      {
+        "name": "makePageEdgeTexture",
+        "kind": "function",
+        "line": 214,
+        "signature": "function makePageEdgeTexture(o:"
+      },
+      {
+        "name": "makeContactShadowTexture",
+        "kind": "function",
+        "line": 221,
+        "signature": "function makeContactShadowTexture(o:"
+      },
+      {
+        "name": "makeLightBeamTexture",
+        "kind": "function",
+        "line": 228,
+        "signature": "function makeLightBeamTexture(hex=\"#ffe6b0\",o:"
+      },
+      {
+        "name": "makeExteriorSkyBackdropTexture",
+        "kind": "function",
+        "line": 235,
+        "signature": "function makeExteriorSkyBackdropTexture(topHex:S,botHex:S,o:"
+      },
+      {
+        "name": "addContactShadow",
+        "kind": "function",
+        "line": 244,
+        "signature": "function addContactShadow(p:Obj,w:N,d:N,op=0.34,o:"
+      },
+      {
+        "name": "makeSkinMaterial",
+        "kind": "function",
+        "line": 249,
+        "signature": "function makeSkinMaterial(skin:S,hex:S,o:Record<S,unknown>="
+      },
+      {
+        "name": "makeFoldPivot",
+        "kind": "function",
+        "line": 253,
+        "signature": "function makeFoldPivot(x:N,z:N,rotY=0)"
+      },
+      {
+        "name": "setFoldState",
+        "kind": "function",
+        "line": 254,
+        "signature": "function setFoldState(p:"
+      },
+      {
+        "name": "buildCaptionsFromTimings",
+        "kind": "function",
+        "line": 255,
+        "signature": "function buildCaptionsFromTimings(wt:WordTimingsInput,s0:N,s1:N,o:BuildCaptionsOptions="
+      },
+      {
+        "name": "mountOnWall",
+        "kind": "function",
+        "line": 301,
+        "signature": "function mountOnWall<X extends Obj>(o:X,wallZ:N,dir:1|-1=1,off=0.025,opts:"
+      },
+      {
+        "name": "mountOnFloor",
+        "kind": "function",
+        "line": 305,
+        "signature": "function mountOnFloor<X extends Obj>(o:X,by:N,lo=0.018,opts:MountOnFloorOptions="
+      },
+      {
+        "name": "applyWingGlide",
+        "kind": "function",
+        "line": 314,
+        "signature": "function applyWingGlide(o:Obj,t:N,ts:N,d:N,fx0:N,tx:N)"
+      },
+      {
+        "name": "applyTopDrop",
+        "kind": "function",
+        "line": 315,
+        "signature": "function applyTopDrop(o:Obj,t:N,ts:N,d:N,fy:N,ty:N)"
+      },
+      {
+        "name": "markInternalJointsAllowOverlap",
+        "kind": "function",
+        "line": 316,
+        "signature": "function markInternalJointsAllowOverlap<X extends Obj>(o:X):X"
+      },
+      {
+        "name": "createCompositeProp",
+        "kind": "function",
+        "line": 320,
+        "signature": "function createCompositeProp(name:S):CompositeProp"
+      },
+      {
+        "name": "setupStageLighting",
+        "kind": "function",
+        "line": 326,
+        "signature": "function setupStageLighting(sc:Scn,md:ResolvedMood,o:StageLightingOptions="
+      },
+      {
+        "name": "buildCraftedRoom",
+        "kind": "function",
+        "line": 337,
+        "signature": "function buildCraftedRoom(o:CraftedRoomOptions="
+      },
+      {
+        "name": "buildCraftedDesk",
+        "kind": "function",
+        "line": 361,
+        "signature": "function buildCraftedDesk(o:CraftedDeskOptions="
+      },
+      {
+        "name": "buildCraftedBookshelf",
+        "kind": "function",
+        "line": 372,
+        "signature": "function buildCraftedBookshelf(o:CraftedBookshelfOptions="
+      },
+      {
+        "name": "buildPaperStack",
+        "kind": "function",
+        "line": 395,
+        "signature": "function buildPaperStack(o:PaperStackOptions="
+      },
+      {
+        "name": "buildProbeFrames",
+        "kind": "function",
+        "line": 401,
+        "signature": "function buildProbeFrames(tot:N,beats?:Record<S,N>,fps=30,maxF=12):N[]"
+      },
+      {
+        "name": "checkOuterPropClearance",
+        "kind": "function",
+        "line": 406,
+        "signature": "function checkOuterPropClearance(items:"
+      },
+      {
+        "name": "checkOcclusionBypass",
+        "kind": "function",
+        "line": 435,
+        "signature": "function checkOcclusionBypass(sc:Scn):OcclusionBypassFinding[]"
+      },
+      {
+        "name": "checkFaceOcclusion2D",
+        "kind": "function",
+        "line": 440,
+        "signature": "function checkFaceOcclusion2D(sc:Scn,cam:Cam,w=1080,h=1920,o:"
+      },
+      {
+        "name": "checkFocalPropOcclusion2D",
+        "kind": "function",
+        "line": 511,
+        "signature": "function checkFocalPropOcclusion2D(sc:Scn,cam:Cam,w=1080,h=1920,o:"
+      },
+      {
+        "name": "collectCharacterPoseTelemetry",
+        "kind": "function",
+        "line": 575,
+        "signature": "function collectCharacterPoseTelemetry(sc:Scn):CharacterPoseTelemetry"
+      },
+      {
+        "name": "checkCharacterMinScreenHeight",
+        "kind": "function",
+        "line": 585,
+        "signature": "function checkCharacterMinScreenHeight(sc:Scn,cam:Cam,w=1080,h=1920,minR=0.15):SmallSubjectFinding[]"
+      },
+      {
+        "name": "checkCaptionBandOverlap",
+        "kind": "function",
+        "line": 590,
+        "signature": "function checkCaptionBandOverlap(sc:Scn,cam:Cam,w=1080,h=1920,o:"
+      },
+      {
+        "name": "checkCharacterAspectIntegrity",
+        "kind": "function",
+        "line": 623,
+        "signature": "function checkCharacterAspectIntegrity(sc:Scn,o:"
+      },
+      {
+        "name": "collectCharacterAspectTelemetry",
+        "kind": "function",
+        "line": 639,
+        "signature": "function collectCharacterAspectTelemetry(sc:Scn):CharacterAspectTelemetryEntry[]"
+      },
+      {
+        "name": "checkViewportEdgeMargins",
+        "kind": "function",
+        "line": 655,
+        "signature": "function checkViewportEdgeMargins(sc:Scn,cam:Cam,w=1080,h=1920,mp=36,o:"
+      },
+      {
+        "name": "checkCharacterContinuity",
+        "kind": "function",
+        "line": 674,
+        "signature": "function checkCharacterContinuity(sc:Scn,cam:Cam,fr:N,tr:CharacterContinuityTracker,w=1080,h=1920,o:"
+      },
+      {
+        "name": "collectCastLayoutSnapshot",
+        "kind": "function",
+        "line": 696,
+        "signature": "function collectCastLayoutSnapshot(sc:Scn,cam:Cam,w=1080,h=1920):CastLayoutSignature"
+      },
+      {
+        "name": "evaluateShotScaleAndStagingVariety",
+        "kind": "function",
+        "line": 708,
+        "signature": "function evaluateShotScaleAndStagingVariety(sceneResults:ShotScaleStagingSceneInput[],opts:ShotScaleStagingOptions="
+      },
+      {
+        "name": "checkHorizontalZFighting",
+        "kind": "function",
+        "line": 771,
+        "signature": "function checkHorizontalZFighting(sc:Scn,o:"
+      },
+      {
+        "name": "runStageDiagnostics",
+        "kind": "function",
+        "line": 789,
+        "signature": "function runStageDiagnostics(sc:Scn,cam:Cam,w=1080,h=1920,o:StageDiagnosticsOptions="
+      },
+      {
+        "name": "StageThree",
+        "kind": "function",
+        "line": 849,
+        "signature": "function StageThree("
+      },
+      {
+        "name": "CaptionOverlay",
+        "kind": "function",
+        "line": 910,
+        "signature": "function CaptionOverlay("
+      }
+    ],
+    "consts": [
+      {
+        "name": "DEFAULT_MIX_CEILING",
+        "kind": "const",
+        "line": 6,
+        "signature": "const DEFAULT_MIX_CEILING = -1.8;"
+      },
+      {
+        "name": "CAPTION_SAFE_BOTTOM_PX",
+        "kind": "const",
+        "line": 7,
+        "signature": "const CAPTION_SAFE_BOTTOM_PX = 420;"
+      },
+      {
+        "name": "WALL_MOUNT_MIN_Z_OFFSET",
+        "kind": "const",
+        "line": 8,
+        "signature": "const WALL_MOUNT_MIN_Z_OFFSET = 0.02;"
+      },
+      {
+        "name": "FLOOR_LAYER_MIN_Y_OFFSET",
+        "kind": "const",
+        "line": 9,
+        "signature": "const FLOOR_LAYER_MIN_Y_OFFSET = 0.015;"
+      },
+      {
+        "name": "DEFAULT_SHOT_TRANSITION_SEC",
+        "kind": "const",
+        "line": 10,
+        "signature": "const DEFAULT_SHOT_TRANSITION_SEC = 0.65;"
+      },
+      {
+        "name": "MAX_SHOT_DURATION_SEC",
+        "kind": "const",
+        "line": 11,
+        "signature": "const MAX_SHOT_DURATION_SEC = 5.2;"
+      },
+      {
+        "name": "MAX_SHADOW_MAP_SIZE",
+        "kind": "const",
+        "line": 12,
+        "signature": "const MAX_SHADOW_MAP_SIZE = 2048;"
+      },
+      {
+        "name": "ALLOW_OVERLAP_TAG",
+        "kind": "const",
+        "line": 13,
+        "signature": "const ALLOW_OVERLAP_TAG = \"__allowOverlap\";"
+      },
+      {
+        "name": "StageMath",
+        "kind": "const",
+        "line": 95,
+        "signature": "const StageMath = { clamp, lerp, smoothstep, u, smootherstep, u, easeOutCubic, u, easeInOutCubic, u, x, easeOutBack, u, seg, ... }"
+      },
+      {
+        "name": "getCameraCutFrames",
+        "kind": "const",
+        "line": 126,
+        "signature": "const getCameraCutFrames = (sh:ShotSpec[],fps=30):N[]=>sh.reduce<N[]>((f,s,i)=>(i>0&&s?.cut===true&&f.push(max(0,round(s.t0*..."
+      },
+      {
+        "name": "getShotStartPose",
+        "kind": "const",
+        "line": 127,
+        "signature": "const getShotStartPose = (s:ShotSpec):CameraPose=>({pos:[...s.pos0] as V3,look:[...s.look0] as V3,fov:s.fov0??38});"
+      },
+      {
+        "name": "getShotEndPose",
+        "kind": "const",
+        "line": 128,
+        "signature": "const getShotEndPose = (s:ShotSpec):CameraPose=>({pos:[...(s.pos1??s.pos0)] as V3,look:[...(s.look1??s.look0)] as V3,fov..."
+      },
+      {
+        "name": "makeSurfaceGrainTexture",
+        "kind": "const",
+        "line": 194,
+        "signature": "const makeSurfaceGrainTexture = (hex:S,gs=0.015,rep=24)=>makeCottonPaperTexture(hex,{grainStrength:gs,fiberStrength:0.008,repeat:..."
+      },
+      {
+        "name": "buildRoom",
+        "kind": "const",
+        "line": 360,
+        "signature": "const buildRoom = buildCraftedRoom;"
+      },
+      {
+        "name": "buildDesk",
+        "kind": "const",
+        "line": 371,
+        "signature": "const buildDesk = buildCraftedDesk;"
+      },
+      {
+        "name": "buildBookshelf",
+        "kind": "const",
+        "line": 394,
+        "signature": "const buildBookshelf = buildCraftedBookshelf;"
+      },
+      {
+        "name": "createCharacterContinuityTracker",
+        "kind": "const",
+        "line": 673,
+        "signature": "const createCharacterContinuityTracker = ():CharacterContinuityTracker=>({lastFrame:null,lastCamPos:null,lastCamDir:null,lastFov:null,char..."
+      }
+    ],
+    "types": [
+      {
+        "name": "CamKey",
+        "kind": "interface",
+        "line": 16,
+        "signature": "interface CamKey{t:N;eye:V3;tgt:V3;fov:N;}"
+      },
+      {
+        "name": "CaptionAccent",
+        "kind": "type",
+        "line": 17,
+        "signature": "type CaptionAccent=\"problem\"|\"orange\"|\"resolved\"|\"blue\"|\"neutral\"|\"\";"
+      },
+      {
+        "name": "CaptionItem",
+        "kind": "interface",
+        "line": 18,
+        "signature": "interface CaptionItem{t0:N;t1:N;text:S;accent?:CaptionAccent;frameStart?:N;frameEnd?:N;}"
+      },
+      {
+        "name": "TimingWordInput",
+        "kind": "interface",
+        "line": 19,
+        "signature": "interface TimingWordInput{t?:S;word?:S;text?:S;s?:N;start?:N;startSec?:N;e?:N;end?:N;endSec?:N;}"
+      },
+      {
+        "name": "TimingSegmentInput",
+        "kind": "interface",
+        "line": 20,
+        "signature": "interface TimingSegmentInput{text?:S;t?:S;start?:N;s?:N;startSec?:N;end?:N;e?:N;endSec?:N;words?:TimingWordInput[];accent?:CaptionAccent;}"
+      },
+      {
+        "name": "WordTimingsInput",
+        "kind": "type",
+        "line": 21,
+        "signature": "type WordTimingsInput=TimingWordInput[]|{words?:TimingWordInput[];segments?:TimingSegmentInput[]};"
+      },
+      {
+        "name": "CaptionAccentRule",
+        "kind": "interface",
+        "line": 22,
+        "signature": "interface CaptionAccentRule{lineIndex?:N;match?:S|RegExp;t0?:N;t1?:N;accent:CaptionAccent;}"
+      },
+      {
+        "name": "BuildCaptionsOptions",
+        "kind": "interface",
+        "line": 23,
+        "signature": "interface BuildCaptionsOptions{fps?:N;minWords?:N;maxWords?:N;maxChars?:N;pauseSplitSec?:N;tailHoldSec?:N;accents?:CaptionAccent[]|CaptionAccentRule[]|((l:{index:N;text:S;t0:N;t1:N;frameStart:N;frameEnd:N})=>CaptionAccent|undefined);}"
+      },
+      {
+        "name": "MoodLighting",
+        "kind": "interface",
+        "line": 24,
+        "signature": "interface MoodLighting{preset?:S;exposure?:N;ambientIntensity?:N;sunIntensity?:N;sunPosition?:V3;sunColor?:S;rimColor?:S;rimIntensity?:N;lightTint?:V3;ambientTint?:V3;}"
+      },
+      {
+        "name": "MoodPalette",
+        "kind": "interface",
+        "line": 25,
+        "signature": "interface MoodPalette{name?:S;description?:S;isNight?:B;stars?:B;moon?:B;halo?:N;poolAlpha?:N;skyTop?:S;skyBottom?:S;floor?:S;road?:S;surface?:S;surfaceAlt?:S;blocks?:S[];park?:S;water?:S;bridge?:S;dash?:S;wave?:S;tint?:S;walls?:S[];roofs?:S[];doors?:S[];wi..."
+      },
+      {
+        "name": "BrandTheme",
+        "kind": "interface",
+        "line": 26,
+        "signature": "interface BrandTheme{ owner?:S;styleSkin?:\"paper-craft\"|\"clay-3d\"|\"glass-ui\"|\"wooden-block\"|S; palette:{background:S;floor:S;surface:S;surfaceAlt:S;ink:S;edge?:S;gold?:S;accentProblem:S;accentResolved:S;highlight:S;skyTop:S;skyBottom:S;woodTop?:S;woodSide?:..."
+      },
+      {
+        "name": "ResolvedMood",
+        "kind": "interface",
+        "line": 33,
+        "signature": "interface ResolvedMood{moodName:S;isNight:B;stars:B;moon:B;halo:N;poolAlpha:N;palette:BrandTheme[\"palette\"];lighting:Required<Pick<BrandTheme[\"lighting\"],\"exposure\"|\"ambientIntensity\"|\"sunIntensity\"|\"sunPosition\">>&{preset:S;sunColor:S;rimColor:S;rimIntensi..."
+      },
+      {
+        "name": "SceneConfig",
+        "kind": "interface",
+        "line": 34,
+        "signature": "interface SceneConfig{meta?:{title?:S;width?:N;height?:N;fps?:N;totalFrames?:N};mood?:S;audioFile?:S;theme?:Partial<BrandTheme>;beats?:Record<S,N>;cameraKeys?:CamKey[];captions?:CaptionItem[];}"
+      },
+      {
+        "name": "ShotSpec",
+        "kind": "interface",
+        "line": 35,
+        "signature": "interface ShotSpec{t0:N;t1:N;pos0:V3;pos1?:V3;look0:V3;look1?:V3;fov0?:N;fov1?:N;cut?:B;transitionSec?:N;driftEase?:\"linear\"|\"smoothstep\"|\"smootherstep\"|\"easeInOutCubic\";framing?:S;allowLongHold?:B;longHoldReason?:S;allowIntentionalOffscreen?:B;allowBottomC..."
+      },
+      {
+        "name": "CameraDistanceRange",
+        "kind": "interface",
+        "line": 36,
+        "signature": "interface CameraDistanceRange{minDist:N;maxDist:N;minFov:N;maxFov:N;}"
+      },
+      {
+        "name": "CastLayoutSignature",
+        "kind": "interface",
+        "line": 37,
+        "signature": "interface CastLayoutSignature{castIds:S[];avgScreenXByChar:Record<S,N>;sampleCount?:N;}"
+      },
+      {
+        "name": "ShotScaleStagingSceneInput",
+        "kind": "interface",
+        "line": 38,
+        "signature": "interface ShotScaleStagingSceneInput{id?:S;cameraDistanceRange?:CameraDistanceRange|null;castLayoutSignature?:CastLayoutSignature|null;}"
+      },
+      {
+        "name": "ShotScaleStagingViolation",
+        "kind": "interface",
+        "line": 39,
+        "signature": "interface ShotScaleStagingViolation{type:\"flat-camera-distance\"|\"glued-cast-lineup\";message:S;details:Record<S,unknown>;}"
+      },
+      {
+        "name": "ShotScaleStagingOptions",
+        "kind": "interface",
+        "line": 40,
+        "signature": "interface ShotScaleStagingOptions{minEnforcedScenes?:N;minDistRatio?:N;minFovSpan?:N;minFlatRunScenes?:N;minGluedCastSize?:N;maxSlotSpread?:N;minGluedSceneShare?:N;allowFlatCameraDistanceReason?:S;allowGluedCastLineupReason?:S;}"
+      },
+      {
+        "name": "ShotScaleStagingResult",
+        "kind": "interface",
+        "line": 41,
+        "signature": "interface ShotScaleStagingResult{evaluated:B;enforced:B;sceneCount:N;cameraDistanceSummary:{scenesWithTelemetry:N;minDist:N|null;maxDist:N|null;distRatio:N|null;minFov:N|null;maxFov:N|null;fovSpan:N|null;maxFlatRunScenes:N;flatRunSceneIds:S[]};castLayoutSum..."
+      },
+      {
+        "name": "CameraPose",
+        "kind": "interface",
+        "line": 42,
+        "signature": "interface CameraPose{pos:V3;look:V3;fov?:N;}"
+      },
+      {
+        "name": "CameraSeamResult",
+        "kind": "interface",
+        "line": 43,
+        "signature": "interface CameraSeamResult{from:S;to:S;posDelta:N;lookDelta:N;fovDelta:N;ok:B;}"
+      },
+      {
+        "name": "LongShotFinding",
+        "kind": "interface",
+        "line": 44,
+        "signature": "interface LongShotFinding{shotIndex:N;t0:N;t1:N;durationSec:N;maxAllowedSec:N;framing?:S;}"
+      },
+      {
+        "name": "StaticShotPairFinding",
+        "kind": "interface",
+        "line": 45,
+        "signature": "interface StaticShotPairFinding{fromIndex:N;toIndex:N;posDelta:N;relPosDelta:N;lookDelta:N;angleDeltaDeg:N;fovDelta:N;reason:\"static-micro-drift\";}"
+      },
+      {
+        "name": "ShotCameraTelemetry",
+        "kind": "interface",
+        "line": 46,
+        "signature": "interface ShotCameraTelemetry{hardCutCount:N;hardCutFrames:N[];shotCount:N;maxShotDurationSec:N;longShots:LongShotFinding[];staticShotPairs:StaticShotPairFinding[];startPose:CameraPose|null;endPose:CameraPose|null;maxShadowMapSize?:N;cameraDistanceRange?:Ca..."
+      },
+      {
+        "name": "EvalShotCameraResult",
+        "kind": "interface",
+        "line": 47,
+        "signature": "interface EvalShotCameraResult{pos:V3;look:V3;fov:N;eye:V3;tgt:V3;shotIndex:N;inTransition:B;isCutFrame:B;hardCutCount:N;hardCutFrames:N[];framing?:S;allowIntentionalOffscreen?:B;allowBottomCrop?:B;}"
+      },
+      {
+        "name": "EvalShotCameraOptions",
+        "kind": "interface",
+        "line": 48,
+        "signature": "interface EvalShotCameraOptions{defaultTransitionSec?:N;fps?:N;scene?:Scn;camera?:PC;}"
+      },
+      {
+        "name": "PropTransitionOptions",
+        "kind": "interface",
+        "line": 49,
+        "signature": "interface PropTransitionOptions{enterDur?:N;exitDur?:N;mode?:\"pop\"|\"slideX\"|\"slideY\"|\"fold\";distance?:N;direction?:1|-1;}"
+      },
+      {
+        "name": "PropTransitionState",
+        "kind": "interface",
+        "line": 50,
+        "signature": "interface PropTransitionState{visible:B;scale:N;offsetY:N;offsetX:N;rotX:N;}"
+      },
+      {
+        "name": "CompositeProp",
+        "kind": "interface",
+        "line": 51,
+        "signature": "interface CompositeProp{group:Grp;addBody<T extends Obj>(o:T,n?:S):T;addJoint<T extends Obj>(o:T,n?:S):T;}"
+      },
+      {
+        "name": "MountOnFloorOptions",
+        "kind": "interface",
+        "line": 52,
+        "signature": "interface MountOnFloorOptions{isEnvironmentSurface?:B;polygonOffset?:B;polygonOffsetFactor?:N;polygonOffsetUnits?:N;allowCoplanar?:B;}"
+      },
+      {
+        "name": "StageLightingOptions",
+        "kind": "interface",
+        "line": 53,
+        "signature": "interface StageLightingOptions{practicalLight?:B;practicalPos?:V3;practicalColor?:S;practicalIntensity?:N;practicalDistance?:N;shadowMapSize?:N;shadowFrustum?:N;shadowNormalBias?:N;shadowBias?:N;skyColor?:S;hemiIntensity?:N;sunIntensity?:N;sunColor?:S;}"
+      },
+      {
+        "name": "StageLightingRig",
+        "kind": "interface",
+        "line": 54,
+        "signature": "interface StageLightingRig{hemi:THREE.HemisphereLight;key:THREE.DirectionalLight;rim:THREE.DirectionalLight;practical:THREE.PointLight|null;}"
+      },
+      {
+        "name": "CraftedRoomWindowOptions",
+        "kind": "interface",
+        "line": 55,
+        "signature": "interface CraftedRoomWindowOptions{x?:N;y?:N;w?:N;h?:N;skyTop?:S;skyBottom?:S;silhouettes?:B;lightShaft?:B;lightShaftColor?:S;lightShaftOpacity?:N;}"
+      },
+      {
+        "name": "CraftedRoomOptions",
+        "kind": "interface",
+        "line": 56,
+        "signature": "interface CraftedRoomOptions{name?:S;theme?:BrandTheme;mood?:ResolvedMood;width?:N;height?:N;depth?:N;wallColor?:S;floorColor?:S;trimColor?:S;rugColor?:S;rugSize?:[N,N];window?:CraftedRoomWindowOptions|false;sideWalls?:B;}"
+      },
+      {
+        "name": "CraftedRoomResult",
+        "kind": "interface",
+        "line": 57,
+        "signature": "interface CraftedRoomResult{group:Grp;backWall:Grp;floor:Msh;rug:Msh;windowGroup:Grp|null;lightShaft:Msh|null;}"
+      },
+      {
+        "name": "CraftedDeskOptions",
+        "kind": "interface",
+        "line": 58,
+        "signature": "interface CraftedDeskOptions{name?:S;theme?:BrandTheme;mood?:ResolvedMood;width?:N;depth?:N;height?:N;woodTopHex?:S;woodBodyHex?:S;woodDarkHex?:S;blotterHex?:S;brassHex?:S;drawerCount?:N;contactShadow?:B;}"
+      },
+      {
+        "name": "CraftedDeskResult",
+        "kind": "interface",
+        "line": 59,
+        "signature": "interface CraftedDeskResult{group:Grp;surfaceY:N;composite:CompositeProp;}"
+      },
+      {
+        "name": "CraftedBookshelfOptions",
+        "kind": "interface",
+        "line": 60,
+        "signature": "interface CraftedBookshelfOptions{name?:S;theme?:BrandTheme;mood?:ResolvedMood;width?:N;height?:N;depth?:N;shelves?:N;woodHex?:S;bookColors?:S[];seed?:N;includeAccent?:\"plant\"|\"bookend\"|\"none\";contactShadow?:B;}"
+      },
+      {
+        "name": "CraftedBookshelfResult",
+        "kind": "interface",
+        "line": 61,
+        "signature": "interface CraftedBookshelfResult{group:Grp;composite:CompositeProp;}"
+      },
+      {
+        "name": "PaperStackOptions",
+        "kind": "interface",
+        "line": 62,
+        "signature": "interface PaperStackOptions{name?:S;sheets?:N;width?:N;depth?:N;sheetHeight?:N;paperHex?:S;accentTopHex?:S;seed?:N;contactShadow?:B;}"
+      },
+      {
+        "name": "PaperStackResult",
+        "kind": "interface",
+        "line": 63,
+        "signature": "interface PaperStackResult{group:Grp;height:N;composite:CompositeProp;}"
+      },
+      {
+        "name": "FaceRegionSpec",
+        "kind": "interface",
+        "line": 64,
+        "signature": "interface FaceRegionSpec{yMin:N;yMax:N;xPad:N;}"
+      },
+      {
+        "name": "ScreenBox2D",
+        "kind": "interface",
+        "line": 65,
+        "signature": "interface ScreenBox2D{xMin:N;yMin:N;xMax:N;yMax:N;nearestDepth:N;centerDepth:N;}"
+      },
+      {
+        "name": "FaceOcclusionFinding",
+        "kind": "interface",
+        "line": 66,
+        "signature": "interface FaceOcclusionFinding{character:S;occluder:S;overlapRatio:N;faceBoxPx:B4;occluderBoxPx:B4;faceDepth:N;occluderDepth:N;region?:\"face\"|\"body-buried\";}"
+      },
+      {
+        "name": "FocalPropOcclusionFinding",
+        "kind": "interface",
+        "line": 67,
+        "signature": "interface FocalPropOcclusionFinding{propName:S;occluderName:S;blockedRatio:N;blockedSamples:N;visibleSamples:N;intentional?:B;reason?:S;}"
+      },
+      {
+        "name": "CharacterPoseTelemetry",
+        "kind": "interface",
+        "line": 68,
+        "signature": "interface CharacterPoseTelemetry{poses:Record<S,S[]>;poseCounts:Record<S,Record<S,N>>;intentionalMotifReasons:Record<S,S>;}"
+      },
+      {
+        "name": "OcclusionBypassFinding",
+        "kind": "interface",
+        "line": 69,
+        "signature": "interface OcclusionBypassFinding{mesh:S;maxY:N;}"
+      },
+      {
+        "name": "SmallSubjectFinding",
+        "kind": "interface",
+        "line": 70,
+        "signature": "interface SmallSubjectFinding{character:S;heightPx:N;heightRatio:N;minHeightRatio:N;boxPx:B4;depth:N;}"
+      },
+      {
+        "name": "CaptionBandOverlapFinding",
+        "kind": "interface",
+        "line": 71,
+        "signature": "interface CaptionBandOverlapFinding{character:S;overlapRatio:N;upperBoxPx:B4;captionBandPx:B4;}"
+      },
+      {
+        "name": "CharacterAspectDistortionFinding",
+        "kind": "interface",
+        "line": 72,
+        "signature": "interface CharacterAspectDistortionFinding{character:S;renderedAspect:N;textureAspect:N;distortionPct:N;maxTolerancePct:N;texWidth:N;texHeight:N;texSrc?:S;}"
+      },
+      {
+        "name": "CharacterAspectTelemetryEntry",
+        "kind": "interface",
+        "line": 73,
+        "signature": "interface CharacterAspectTelemetryEntry{character:S;renderedAspect:N;texSrc:S;texWidth:N;texHeight:N;allowNonNativeAspect:B;}"
+      },
+      {
+        "name": "EdgeMarginFinding",
+        "kind": "interface",
+        "line": 74,
+        "signature": "interface EdgeMarginFinding{character:S;violations:(\"left\"|\"right\"|\"top\"|\"bottom\")[];boxPx:B4;marginPx:N;overflowPx:N;}"
+      },
+      {
+        "name": "ZFightingFinding",
+        "kind": "interface",
+        "line": 75,
+        "signature": "interface ZFightingFinding{meshA:S;meshB:S;face:\"top\"|\"bottom\";yA:N;yB:N;yGap:N;xzOverlapRatio:N;}"
+      },
+      {
+        "name": "CharacterVanishFinding",
+        "kind": "interface",
+        "line": 76,
+        "signature": "interface CharacterVanishFinding{character:S;prevFrame:N;frame:N;reason:\"visibility-off\"|\"scale-collapsed\";prevBoxPx:B4;currentScale:N;}"
+      },
+      {
+        "name": "CharacterContinuityState",
+        "kind": "interface",
+        "line": 77,
+        "signature": "interface CharacterContinuityState{visible:B;inInnerViewport:B;boxPx:B4|null;}"
+      },
+      {
+        "name": "CharacterContinuityTracker",
+        "kind": "interface",
+        "line": 78,
+        "signature": "interface CharacterContinuityTracker{lastFrame:N|null;lastCamPos:Vec3|null;lastCamDir:Vec3|null;lastFov:N|null;characters:Map<S,CharacterContinuityState>;}"
+      },
+      {
+        "name": "StageDiagnosticsOptions",
+        "kind": "interface",
+        "line": 79,
+        "signature": "interface StageDiagnosticsOptions{width?:N;height?:N;marginPx?:N;minOcclusionRatio?:N;minBodyOcclusionRatio?:N;depthEpsilon?:N;cameraCutFrames?:N[];shots?:ShotSpec[];enabled?:B;checkZFighting?:B;checkOcclusionBypass?:B;checkMinScreenHeight?:B;minCharacterHe..."
+      },
+      {
+        "name": "StageDiagnosticsResult",
+        "kind": "interface",
+        "line": 80,
+        "signature": "interface StageDiagnosticsResult{ok:B;faceOcclusions:FaceOcclusionFinding[];focalPropOcclusions?:FocalPropOcclusionFinding[];intentionalFocalOcclusions?:FocalPropOcclusionFinding[];edgeMargins:EdgeMarginFinding[];zFightingFindings:ZFightingFinding[];charact..."
+      },
+      {
+        "name": "CutoutRigOptions",
+        "kind": "interface",
+        "line": 81,
+        "signature": "interface CutoutRigOptions{name?:S;faceRegion?:Partial<FaceRegionSpec>;contactShadow?:B;allowNonNativeAspect?:B;}"
+      },
+      {
+        "name": "CutoutRig",
+        "kind": "class",
+        "line": 793,
+        "signature": "class CutoutRig {"
+      }
+    ]
+  },
+  "assets": null,
+  "symptomFixes": [
+    {
+      "symptom": "`raea` refuses `../` import or module not found",
+      "fix": "Place `scene-XX.tsx` and `world-set.tsx` directly at `work/` root next to `stage3d-lib.tsx`; import strictly from `./stage3d-lib` and use `.js` (never `.mjs`) for `models-3d/` / `environments-3d/`."
+    },
+    {
+      "symptom": "Wrong helper signature or missing asset name",
+      "fix": "Read `kit-catalog.json` (`stage3dLib.functions`, `assets.models3d`, `assets.environments3d`, `assets.cameraMoves`) instead of guessing; for custom skin prop kits that accept a picture resolver pass `{ picture: (n) => staticFile(\"tex/\" + n + \".png\") }`."
+    },
+    {
+      "symptom": "`zFightingFindings > 0` / flickering floor or wall",
+      "fix": "Mount floor overlays with `mountOnFloor(obj, baseTopY, 0.018)` (`>= 0.015` + `polygonOffset`); mount wall frames with `mountOnWall(obj, wallZ, dir, 0.025, { isEnvironmentSurface: true })`."
+    },
+    {
+      "symptom": "`longShots > 0` or `staticShotPairs > 0`",
+      "fix": "Keep every `ShotSpec` `<= 5.2s` (or annotate `allowLongHold: true` + `longHoldReason`) and ensure consecutive shots materially change position, look-target, angle, or FOV via `evalShotCamera`."
+    },
+    {
+      "symptom": "`hardCutCount > 0` or seam camera jump (`seamFrameDiffs` MAE > 22)",
+      "fix": "Remove `cut: true`; chain Scene `N+1` from `getShotEndPose(prevShots)` using `handoffShotFrom(prevEndPose, target, t0, t1)` inside one shared `world-set.tsx`."
+    },
+    {
+      "symptom": "`stitch-scenes-kit.mjs` blocks `fade` / `cut` seam",
+      "fix": "Use default `\"handoff\"` lossless concat for connected scenes; only for a real script-driven time/place jump set `allowNonHandoffSeam: true` + `seamReason` in `scenes.json`."
+    },
+    {
+      "symptom": "`maxShadowMapSize > 2048` / 4x slow render",
+      "fix": "Use `setupStageLighting(scene, mood)` (`1536` default shadow map); never set `shadow.mapSize.set(4096, 4096)`."
+    },
+    {
+      "symptom": "`safe-area` warning or character behind subtitles",
+      "fix": "Render verbatim captions via `buildCaptionsFromTimings` + `<CaptionOverlay>` (`bottom: 420px`, `data-allow-overlap`) and frame characters/props above the lower 420 px band."
+    },
+    {
+      "symptom": "`part-snap` jump on cyclic animation",
+      "fix": "Replace modulo sawtooth `(t % period)` with `StageMath.smoothPulse`."
+    },
+    {
+      "symptom": "`sof_chop: true` / `eof_chop: true` or post-AAC `> -1.5 dBTP`",
+      "fix": "Re-mix with upgraded `kit/mix-studio-kit.mjs` (`--ceiling -1.8 --micro-fade-ms 15`: 80 ms bed intro + 15 ms cubic SOF/EOF micro-fade + 0.2 dB true-peak limiter margin)."
+    },
+    {
+      "symptom": "Speech-pause music/noise pumping or low `dialogueMusicSnr` (`< 8 dB`)",
+      "fix": "Re-mix with upgraded two-pass linear `kit/mix-studio-kit.mjs` (never single-pass dynamic `loudnorm`); keep `--bed-db -18.5` (or lower to `-20`) so dialogue sits `>= 8 dB` above bed."
+    },
+    {
+      "symptom": "`characterVanish` or `faceOcclusion` / `edgeMargins` failure",
+      "fix": "Keep characters visible (`>= 36px` from viewport edges), stage desks/props behind or below faces (never hide foreground furniture via `ignoreOcclusionCheck`), and use `evalPropTransition` for prop exits."
+    },
+    {
+      "symptom": "`focal-prop-occlusion` failure",
+      "fix": "Move readable cards/signs/screens/checklists out from behind archway trim, columns, barrier arms, decorative rings, furniture, or characters so camera sightlines are 100% clear; if covering the prop *is* the explicit visual story beat, set `prop.userData.intentionalOcclusionReason = \"<>=10 char story reason>\"`."
+    },
+    {
+      "symptom": "`pose-repetition` failure (multi-scene monotony guard)",
+      "fix": "Read the active Skin's full `CATALOG.md` pose inventory before casting and assign beat-appropriate poses instead of looping 4–5 favorites across scenes (fit to the beat always wins — never shoehorn unrelated poses); for a deliberate recurring pose motif set `allowIntentionalMotifReason` (`>= 10` chars)."
+    },
+    {
+      "symptom": "`character-aspect-distortion` failure (squashed/stretched cutout)",
+      "fix": "Let `CutoutRig` auto-lock to the texture's native `image.width / image.height` (`±2%` tolerance verified by `checkCharacterAspectIntegrity`) and never apply non-uniform `scale.x`/`scale.y` distortion to character rigs; pass `allowNonNativeAspect: true` only for deliberate non-native styling."
+    },
+    {
+      "symptom": "`caption-band-overlap` failure (character feet/lower body behind subtitles)",
+      "fix": "Frame full-body characters cleanly above the `bottom: 420px` caption band on wide/medium/establishing shots (`upperFraction: 0.96`, `minOverlapRatio: 0.06`); for intentional tight chest/face close-ups where legs crop below frame, declare `framing: \"close-up\"` (or `allowBottomCrop: true`)."
+    }
+  ]
+}
